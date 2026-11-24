@@ -34,7 +34,7 @@ Spawn each delegate with the `Agent` tool, `subagent_type: "general-purpose"`, a
 | Running the baseline or the gates, returning the filtered output | `haiku` |
 | Bulk read-only exploration | `haiku` |
 
-- When `${CLAUDE_CONFIG_DIR:-~/.claude}/pstack-models.md` exists, its role lines override the unit models: `bug-fix` for a bug unit, `feature, refactoring` for the rest, `hardest tasks` for the `opus` cases. A value of `inherit-parent` or `auto` means omit `model`.
+- When `${CLAUDE_CONFIG_DIR:-~/.claude}/pstack-models.md` exists, its role lines override the unit models: `bug-fix` for a bug unit, `feature, refactoring` for the rest, `judgment and prose` for the `opus` cases. A value of `inherit-parent` or `auto` means omit `model`.
 - If the tool rejects a model, omit `model` so the delegate runs on the session model, and say so in the log.
 - Give every unit and every fix round a fresh delegate.
 - Run units one at a time, in plan order, in the shared working tree. Review each unit's diff and see its check pass before the next unit starts. The mutation gate rewrites source in place, so a gate runner works alone.

@@ -23,13 +23,17 @@ Claude Code spawns Claude models only. The subagent tool's `model` enum is the a
 
 | Upstream slug | Port |
 |---|---|
-| `claude-opus-5-5-xhigh`, `claude-opus-5-5-max`, `gpt-5.6-sol-max` (and older `claude-fable-*`, `claude-opus-*` slugs at any effort) | `opus` |
-| `grok-4.7-xhigh-fast`, code delegate (feature, refactoring, bug-fix, perf-issue, hillclimb) | `sonnet` |
-| `grok-4.7-xhigh-fast`, read-only grunt work (swarm workers, why investigators, how explorer) | `haiku` |
-| `grok-4.7-xhigh-fast`, a panel seat (arena, architect, interrogate) | `sonnet` |
-| `grok-4.7-xhigh-fast`, reflect tooling | `opus`. Judging what tools a session should have used is judgment work, so the port keeps it on `opus`. |
+| `claude-opus-5-5-*` (any effort, `-fast` or not), `gpt-5.6-sol-max`, older `claude-fable-*` and `claude-opus-*` slugs, for judgment and prose | `opus` |
+| Code delegate (feature, refactoring, bug-fix, perf-issue, hillclimb), whatever upstream's slug (`claude-opus-5-5-xhigh-fast` now, `grok-4.7-xhigh-fast` before) | `sonnet`. A deliberate cost choice: upstream moved these to Opus at `ca782ed`, and the port kept `sonnet`. |
+| `swarm workers` and trivial mechanical edits (`claude-opus-5-5-high-fast` now, `grok-4.7-xhigh-fast` before), which verification lanes also run on | `sonnet` |
+| An agent that only dispatches, polls, or packs results (`claude-opus-5-5-medium-fast`) | `sonnet` at `effort: "medium"` |
+| A panel seat (arena runners, cross-judge pool, interrogate reviewers): `claude-fable-5-2-high`, `claude-opus-5-5-high-fast`, `gemini-4-neon-xhigh` | `opus, sonnet`. The Opus seat is `opus`, the Gemini seat is `sonnet`, and the Fable seat is dropped. |
 
-Panels that upstream fills with one model per vendor (arena runners, architect runners, interrogate reviewers: Claude and Grok) become `opus, sonnet`, with `sonnet` in Grok's seat. When upstream had a GPT seat too, it became a second `opus` arm on a different brief. Upstream's per-spawn "reasoning level and fast or standard speed" becomes the `Agent` tool's `effort` parameter (`low` to `max`, starting at `xhigh`). Claude Code has no per-spawn fast mode, so speed is dropped, and the family-only rules for `cursor-grok-*` and `composer-*` slugs go with the Grok seat. Upstream's "fall back to the same family's default" rule for a rejected slug becomes "fall back to the table default". Wherever a skill asks for "a different model family", the port asks for a different model plus a different brief, since vendor diversity is not available. Arena's cross-judge rule ("never from the parent's family", family-ordered fallbacks) becomes "never on the parent's model": an `opus` parent gets `sonnet`, any other parent gets `opus` first.
+Panels that upstream fills with one model per vendor (arena runners and interrogate reviewers: Fable, Opus, and Gemini) become `opus, sonnet`, with `sonnet` in the non-Claude seat. Upstream's Fable exception paragraph in poteto-mode's Subagents section is dropped. Upstream's per-spawn "reasoning level" becomes the `Agent` tool's `effort` parameter (`low` to `xhigh`, starting at `xhigh`, `high` for mechanical edits, verification, and panel seats; upstream caps every role at `xhigh`). Claude Code has no per-spawn fast mode, so speed is dropped, and upstream's `-fast` suffix rules and family-by-prefix rules go with the vendor slugs. Upstream's "fall back to the same family's default" rule for a rejected slug becomes "fall back to the table default". Wherever a skill asks for "a different model family", the port asks for a different model plus a different brief, since vendor diversity is not available. Arena's cross-judge rule ("never from the parent's vendor") becomes "never on the parent's model": an `opus` parent gets `sonnet`, any other parent gets `opus` first.
+
+`/setup-pstack` writes a `# defaults: 2` line, the port's counterpart to upstream's `# defaults: 3`. A file without it came from an older port setup, whose `swarm workers: haiku` is an old default that migrates to `sonnet`. Upstream's Gemini and Grok migration rules are dropped.
+
+Upstream's `poteto-agent` frontmatter sets `model: claude-opus-5-5-xhigh-fast` and `is_background: true`. The port writes `model: opus` and drops `is_background`. An `inherit-parent` or `auto` role spawns `general-purpose`, so that default does not apply.
 
 ## Subagents
 
@@ -38,6 +42,7 @@ Panels that upstream fills with one model per vendor (arena runners, architect r
 - `subagent_type: "poteto-agent"` / `"Comment Sicko"` → `poteto-agent` / `comment-sicko`, from this repo's `agents/` directory. Both workspaces link `<config dir>/agents` to this repo's `agents/`, as they do for `skills`. A project's `.claude/agents/` also works, or fall back to `general-purpose` with the agent file as the brief.
 - `readonly: true` → no such parameter. Say "read-only" in the brief, or use the `Explore` agent type.
 - `readonly: false` ("agent mode", needed upstream so MCP survives) → drop it. Claude Code subagents inherit the session's MCP servers.
+- "A Task subagent or a Project worker" (poteto-mode's `worker.md` trigger) → "any subagent". The kickoff becomes the brief.
 - `environment: "cloud"` / `"local"`, `cloud_base_branch` → `isolation: "worktree"` for parallel writers, `isolation: "remote"` where cloud agents are enabled, plain local otherwise. A worktree agent checks out its own base branch.
 - `run_in_background: true` → drop. Subagents already run in the background.
 - Resuming an agent → `SendMessage`. Listing them → `ListAgents` or `/tasks`.
@@ -78,7 +83,7 @@ Matt Pocock's skills (`update-mattpocock.sh`) own the names `tdd` and `teach` he
 
 ## Local rule: no commits, no PRs
 
-Not part of the Cursor port, but re-applied the same way. poteto-mode never opens a PR unless the user asks in that session. Locally it never commits or pushes unasked either; in a cloud session (`CLAUDE_CODE_REMOTE=true`) it commits and pushes verified work to the session branch, because the container is discarded. It lives in three places: the `## No commits, no PRs` section near the top of `poteto-mode/SKILL.md`, the skip line at the top of `poteto-mode/playbooks/opening-a-pr.md`, and the matching paragraph in `agents/poteto-agent.md`. `check-port.sh` fails if a sync drops any of them.
+Not part of the Cursor port, but re-applied the same way. poteto-mode never opens a PR unless the user asks in that session. Locally it never commits or pushes unasked either; in a cloud session (`CLAUDE_CODE_REMOTE=true`) it commits and pushes verified work to the session branch, because the container is discarded. It lives in four places: the `## No commits, no PRs` section near the top of `poteto-mode/SKILL.md`, the skip line at the top of `poteto-mode/playbooks/opening-a-pr.md`, the PR bullet in `poteto-mode/worker.md` (upstream's "Open every PR ready" becomes conditional on the user asking), and the matching paragraph in `agents/poteto-agent.md`. `check-port.sh` fails if a sync drops any of them.
 
 ## Not portable
 

@@ -120,7 +120,8 @@ Good first steps:
 | `/poteto-help` | Guides you through pstack setup and picks the skill, playbook, or principle for a task. |
 | `/setup-pstack` (Auto) | Sets the model pstack uses for each role. |
 | `/how` | Explains how code works: architecture, runtime flow, and where something should live. |
-| `/why` | Explains why code works the way it does, with citations from source control, trackers, docs, and chat. |
+| `/why` | Explains why code works the way it does, citing the commits and PR discussions that introduced it. |
+| `/reframe` | Teaches the expert words for what you're building, borrows terms from neighboring fields, and rewrites your description with them. |
 | `/pstack-teach` | Combines `/how` and `/why` into one plain explanation of a body of work. |
 | `/architect` | Sketches types, signatures, and module structure before code, then stays in the loop during implementation. |
 | `/arena` | Runs N candidates at one task, picks a base, and grafts the best parts of the others into it. |

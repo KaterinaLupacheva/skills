@@ -15,11 +15,13 @@ Read the `model` parameter of the subagent-spawning tool in this session (the `A
 
 ### 2. Load current state
 
-The default role-to-model mapping is the file shape shown in step 5 below. If `~/.claude/pstack-models.md` already exists, read it and treat its values as the current choices. Otherwise start from those defaults. A line whose role is not in step 5, such as `how critics`, is from a retired role. Drop it.
+The default role-to-model mapping is the file shape shown in step 5 below. If `~/.claude/pstack-models.md` already exists, read it and treat its values as the current choices. Otherwise start from those defaults. A line whose role is not in step 5, such as `hardest tasks`, `how explorer`, `why investigators`, `reflect tooling`, or `architect runners`, is from a retired role. Drop it.
+
+A file without the `# defaults: 2` line comes from an older setup, which wrote a line for every role. Its `swarm workers: haiku` line is the old default, not a choice, so it takes the step 5 default. Every other value is the user's choice and stays. Tell the user which values you replaced.
 
 ### 3. Map and confirm
 
-Show every role with its current model, marking any value not in the detected enum as needing a choice. Also list each line step 2 dropped. Ask whether to accept as-is or change specific roles, offering the detected models plus `inherit-parent` and `auto` (both mean: this role runs on the parent chat model, which is how Auto users stay on Auto) as the options. Prefer AskUserQuestion over free text. For panel roles (arena runners, architect runners, interrogate reviewers) the value is a list, and one subagent runs per entry, alias entries included, so the list length sets the count. `arena cross-judge pool` is also a list, but Arena runs one judge. It tries only values other than the parent's model, in list order, so order it by preference. An `inherit-parent` or `auto` value never judges. `swarm workers` is the default model for every worker unless a race or comparison assigns another model per arm.
+Show every role with its current model, marking any value not in the detected enum as needing a choice. Also list each line step 2 dropped. Ask whether to accept as-is or change specific roles, offering the detected models plus `inherit-parent` and `auto` (both mean: this role runs on the parent chat model, which is how Auto users stay on Auto) as the options. Prefer AskUserQuestion over free text. For panel roles (arena runners, interrogate reviewers) the value is a list, and one subagent runs per entry, alias entries included, so the list length sets the count. `arena cross-judge pool` is also a list, but Arena runs one judge. It tries only values other than the parent's model, in list order, so order it by preference. An `inherit-parent` or `auto` value never judges. `swarm workers` is the default model for every worker unless a race or comparison assigns another model per arm.
 
 ### 4. Validate
 
@@ -27,27 +29,20 @@ Every real model value written must be in the detected enum. `inherit-parent` an
 
 ### 5. Write the file
 
-Write `~/.claude/pstack-models.md` with one line per role, using the same labels poteto-mode uses. Overwrite the whole file so re-runs stay idempotent. Shape:
+Write `~/.claude/pstack-models.md` with the `# defaults: 2` line and one line per role, using the same labels poteto-mode uses. Overwrite the whole file so re-runs stay idempotent. Shape:
 
 ```
 # pstack model configuration. One line per role. Delete a line to fall back to the skill default.
-# `inherit-parent` or `auto` as a value: the role runs on the parent chat model (omit the subagent `model`). Alias entries in a panel list still count toward its fan-out.
+# `inherit-parent` or `auto` as a value: the role runs on the parent chat model (omit the subagent `model` and spawn `general-purpose`). Alias entries in a panel list still count toward its fan-out.
+# defaults: 2
 feature, refactoring: sonnet
 bug-fix: sonnet
 perf-issue: sonnet
 hillclimb: sonnet
 judgment and prose: opus
-hardest tasks: opus
-how explorer: haiku
-how explainer: opus
-why investigators: haiku
-why synthesizer: opus
-reflect tooling: opus
-reflect judgment, divergent, synthesizer: opus
 arena runners: opus, sonnet
 arena cross-judge pool: opus, sonnet
-swarm workers: haiku
-architect runners: opus, sonnet
+swarm workers: sonnet
 interrogate reviewers: opus, sonnet
 ```
 

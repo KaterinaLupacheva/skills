@@ -15,7 +15,8 @@ patterns=(
   'environment: "(cloud|local)"|cloud_base_branch'
   '\bAskQuestion\b'
   'subagent_type: "Comment Sicko"'
-  'gpt-5\.|grok-4|claude-opus-[0-9-]+-(max|xhigh|high|medium|low)|claude-fable-'
+  'gpt-5\.|grok-4|claude-opus-[0-9-]+-(max|xhigh|high|medium|low)|claude-fable-|gemini-[0-9]'
+  'is_background:'
   '/add-plugin|api2\.cursor\.sh'
   '^\| .*make-bot-ui'
   '^(<<<<<<<|>>>>>>>) '
@@ -40,7 +41,7 @@ for f in skills/*/SKILL.md; do
   fi
 done
 
-for f in skills/poteto-mode/SKILL.md skills/poteto-mode/playbooks/opening-a-pr.md agents/poteto-agent.md; do
+for f in skills/poteto-mode/SKILL.md skills/poteto-mode/playbooks/opening-a-pr.md skills/poteto-mode/worker.md agents/poteto-agent.md; do
   grep -qiE 'no commits, no PRs|Do not commit, push, or open a PR' "$f" \
     || { echo "$f: lost the local no-commits rule, re-apply it per PORTING.md"; fail=1; }
 done
