@@ -133,6 +133,7 @@ Good first steps:
 | `/benchmark-checklist` | Vets a performance measurement before you report or act on it. |
 | `/statechart` | Checks a TLA+ model of a stateful system and draws it as a Mermaid statechart. |
 | `/correct` | Finds mistakes agents keep repeating in a repo and makes each one impossible with structure, types, lints, or tests. |
+| `/no-prose` | Audits agent-facing docs, rules, and skills, turns enforceable rules into code and checks, and deletes prose that doesn't pass a blinded ablation. |
 | `/reflect` | Reviews the current transcript with three subagents and turns the lessons into edits to existing skills. |
 | `/recall` | Rebuilds your recent working context from chat history and live state. |
 | `/ketchup` | Catches you up on what changed in the chat since your last message. |

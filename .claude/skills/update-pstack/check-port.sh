@@ -22,6 +22,8 @@ patterns=(
   '^(<<<<<<<|>>>>>>>) '
   'fast or standard speed|Cursor cloud agent|VM dies'
   '/visualize'
+  'vendor other than|from another vendor'
+  'reasoning level for|agent-transcripts/`'
   'Project (tracker|store)|Fork when new work'
   'runs `/deslop`|`deslop` skill|\(`/deslop`\)'
 )
