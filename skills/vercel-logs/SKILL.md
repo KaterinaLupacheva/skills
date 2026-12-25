@@ -1,6 +1,7 @@
 ---
 name: vercel-logs
 description: Read Vercel runtime logs as compact grouped lines. Use instead of the Vercel MCP log tools or raw `vercel logs` when checking a deploy, an error, or an endpoint's behavior.
+disable-model-invocation: true
 ---
 
 # Vercel logs

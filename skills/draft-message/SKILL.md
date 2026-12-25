@@ -1,6 +1,7 @@
 ---
 name: draft-message
 description: Draft text the user will send or post to someone else, such as a Jira comment, a Slack or chat message, a reply to a teammate, or a handover note. Use for "draft a comment", "write a message", "reply to a teammate", "handover doc", or when the user pastes a draft of their own to tighten.
+disable-model-invocation: true
 ---
 
 # Draft message

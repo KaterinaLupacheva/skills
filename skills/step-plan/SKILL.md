@@ -1,6 +1,7 @@
 ---
 name: step-plan
 description: Implementation plan as a folder of one-session step files with checkbox done-criteria and numbered decisions. Use when work needs more than one session or waits on something the agent cannot do, or the user asks for an implementation plan.
+disable-model-invocation: true
 ---
 
 # Step plan

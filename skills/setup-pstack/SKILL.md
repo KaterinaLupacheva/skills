@@ -1,6 +1,7 @@
 ---
 name: setup-pstack
 description: Configure which models pstack uses per role. Detects your available models and writes a model configuration file that overrides the skill defaults. Use for /setup-pstack, "configure pstack models", or changing pstack's model choices.
+disable-model-invocation: true
 ---
 
 # Setup pstack

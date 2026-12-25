@@ -1,6 +1,7 @@
 ---
 name: resolve-merge-conflicts
 description: "Resolve an in-progress git merge, rebase, cherry-pick, or stash-pop conflict. Reads why each side changed, and inspects conflict hunks instead of whole files. Use when git stops on conflicts, `git status` shows unmerged paths, or files contain conflict markers."
+disable-model-invocation: true
 metadata:
   credits:
     - skill: resolve-merge-conflicts
