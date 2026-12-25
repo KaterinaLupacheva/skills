@@ -12,7 +12,7 @@ If the scope is ambiguous, state your interpretation and explore. The user can r
 
 ## 1. Explain
 
-Spawn one subagent with the `Agent` tool (named `Task` in some Claude Code builds), `subagent_type: general-purpose`, read-only (say so in the brief: it reads and runs commands and does not edit files), that explores and explains in one pass. Pick its `effort` for the job, per the Subagents section of the **poteto-mode** skill. Give it the user's question and this brief:
+Spawn one subagent with the `Agent` tool (named `Task` in some Claude Code builds), `agent: general` (Claude Code: `subagent_type: general-purpose`), read-only (say so in the brief: it reads and runs commands and does not edit files), that explores and explains in one pass. Pick its `effort` for the job, per the Subagents section of the **poteto-mode** skill. Give it the user's question and this brief:
 
 > You are writing an architectural explanation for a senior engineer. Explore the codebase and write an explanation that a senior engineer unfamiliar with this area could read and walk away with a solid mental model. They should understand the architecture well enough to start working in it confidently. You have read-only access to the codebase.
 

@@ -19,12 +19,12 @@ Open a todolist with one entry per phase before launching anything.
 
 1. State the done predicate and the artifact or report the swarm must return.
 2. Choose the shape. Partition into slices, race N workers on identical briefs, or mix both. For a race or mixed shape, declare `first pass`, `rank all`, or `best-of` before spawning.
-3. Pick the worker model from `swarm workers` in `~/.claude/pstack-models.md` when present. Otherwise use `sonnet`. For `auto` or `inherit-parent`, omit `model` so the workers run on the parent model. If the `Agent` tool rejects a value, use the default and say so. For a model race, name each arm's model up front. Pick each subagent's `effort` for the job, per the Subagents section of the **poteto-mode** skill.
+3. Pick the worker model from `swarm workers` in `~/.claude/pstack-models.md` when present. Otherwise use the `sonnet` role label (mid-tier; resolve to a full `providerID/modelID` per the poteto-mode portability note, never pass a bare alias in OpenCode). For `auto` or `inherit-parent`, omit `model` so the workers run on the parent model. If the `Agent` tool rejects a value, use the default and say so. For a model race, name each arm's model up front. Pick each subagent's `effort` for the job, per the Subagents section of the **poteto-mode** skill.
 4. Give each worker its own writable output when it writes. When workers verify or measure commits, each brief names the exact SHAs. A measurement brief also names the method (sample count, what one sample is, order). The worker records both in its result.
 
 ## Phase B: Fan out
 
-Spawn all N workers in one message with `subagent_type: general-purpose` and the step 3 model, left unset for `auto` or `inherit-parent`. Subagents run in the background and report back when they finish. Give every worker that edits files `isolation: "worktree"` so parallel arms get their own checkout instead of fighting over the working tree. Use `isolation: "remote"` only when this session has cloud access and the slice is heavy enough to earn it, and plain local isolation when the worker needs something that exists only on this machine.
+Spawn all N workers in one message with `agent: general` (Claude Code: `subagent_type: general-purpose`) and the step 3 model, left unset for `auto` or `inherit-parent`. Subagents run in the background and report back when they finish. Give every worker that edits files `isolation: "worktree"` so parallel arms get their own checkout instead of fighting over the working tree. Use `isolation: "remote"` only when this session has cloud access and the slice is heavy enough to earn it, and plain local isolation when the worker needs something that exists only on this machine.
 
 A worker that must start from a non-default pushed branch checks that branch out itself in its worktree. Name the branch in the brief.
 

@@ -25,7 +25,7 @@ Open a PR only when the user asks for it in this session. Commits depend on wher
 
 You stay on the session model and own the judgment: all of Before Coding, every Attack the Premise and Architecture call, the review of each delegate's diff, Prove It Works, Explain the Number, and the Report. Delegates do the volume.
 
-Spawn each delegate with the `Agent` tool, `subagent_type: "general-purpose"`, and an explicit `model`:
+Spawn each delegate with the `Agent` tool, `agent: general` (Claude Code: `subagent_type: "general-purpose"`), and an explicit `model` (a full `providerID/modelID` in OpenCode, resolved from the role labels in the table per the poteto-mode portability note; never a bare `sonnet`/`opus`/`haiku`):
 
 | Work | Model |
 |---|---|

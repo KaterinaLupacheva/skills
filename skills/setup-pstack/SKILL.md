@@ -11,7 +11,7 @@ Write `~/.claude/pstack-models.md`, the file that sets pstack's model per role. 
 
 ### 1. Detect available models
 
-Read the `model` parameter of the subagent-spawning tool in this session (the `Agent` tool, named `Task` in some builds) and enumerate the values its schema accepts. That enum is the dependable source, and in Claude Code it is a short list of aliases such as `opus`, `sonnet`, and `haiku`, not vendor slugs. Run `claude --help` or check `~/.claude/settings.json` only as a cross-check. If you cannot detect any, ask the user which models they have access to. Never write a value you have not confirmed the tool accepts. The aliases `inherit-parent` and `auto` are always valid even though they are not detected values.
+Read the `model` parameter of the subagent-spawning tool in this session (the `Agent` tool, named `Task` in some builds) and enumerate the values its schema accepts. That enum is the dependable source, and in Claude Code it is a short list of aliases such as `opus`, `sonnet`, and `haiku`, not vendor slugs. Run `claude --help` or check `~/.claude/settings.json` only as a cross-check. If you cannot detect any, ask the user which models they have access to. Never write a value you have not confirmed the tool accepts. The aliases `inherit-parent` and `auto` are always valid even though they are not detected values. In OpenCode there is no alias enum: `model` is a free `providerID/modelID` string, bare `sonnet`/`opus`/`haiku` are invalid and rejected, so detect values from the models listing (filter to your provider) and write full ids into `pstack-models.md`.
 
 ### 2. Load current state
 
@@ -33,7 +33,7 @@ Write `~/.claude/pstack-models.md` with the `# defaults: 2` line and one line pe
 
 ```
 # pstack model configuration. One line per role. Delete a line to fall back to the skill default.
-# `inherit-parent` or `auto` as a value: the role runs on the parent chat model (omit the subagent `model` and spawn `general-purpose`). Alias entries in a panel list still count toward its fan-out.
+# `inherit-parent` or `auto` as a value: the role runs on the parent chat model (omit the subagent `model` and spawn `general`; Claude Code: `general-purpose`). Alias entries in a panel list still count toward its fan-out.
 # defaults: 2
 feature, refactoring: sonnet
 bug-fix: sonnet

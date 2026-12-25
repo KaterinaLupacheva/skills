@@ -39,6 +39,6 @@ Find where the tokens go and what to cut. Most tokens are cache reads: every mod
 | `Read` or `cat` of large docs, or many outputs saved to disk | The paths in the largest outputs | Split big plan docs (step-plan keeps decisions in `decisions.md`). A user `CLAUDE.md` rule: check size first and read ranges. |
 | Big MCP payloads | The tool name | Use a tool or script that returns fewer fields, for example the `vercel-logs` skill for logs. |
 | Same skill re-invoked in one session | The count | Tell the user: type the slash command once per session. |
-| Subagent tokens mostly on the strongest model | The parent skill in the report | Set `model: sonnet` or `haiku` for that skill's volume work. Keep the strongest model for judgment. |
+| Subagent tokens mostly on the strongest model | The parent skill in the report | Set a fast-tier full `provider/model` id for that skill's volume work (never a bare `sonnet`/`haiku` alias in OpenCode). Keep the strongest model for judgment. |
 | Repeated follow-up prompts | The prompts | Make the skill print what the user keeps asking for, at the end of its reply. |
 | Sessions with 150+ calls | The first prompt | Suggest splitting the work, or `/clear` between unrelated tasks. |

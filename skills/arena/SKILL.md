@@ -14,7 +14,7 @@ Every candidate gets the same prompt, so the prompt is the contract.
 
 1. State the artifact each candidate is producing.
 2. Derive the rubric, 3-6 concrete gradeable criteria for what success looks like on *this* task. It is the picker's tool in Phase D. Candidates only see the task.
-3. Pick the runners from the `arena runners` line in `~/.claude/pstack-models.md`, by default `opus` and `sonnet`. An `auto` or `inherit-parent` entry is the parent model, so omit `model`. If the `Agent` tool rejects a value, run that seat on `opus` or drop the seat, keep at least two runners, giving a repeated model its own brief, and say so. Spawn more for multiple design directions, and repeat one model when the work is generation-bound, not judgment-sensitive. Pick each subagent's `effort` per the Subagents section of the **poteto-mode** skill.
+3. Pick the runners from the `arena runners` line in `~/.claude/pstack-models.md`, by default `opus` and `sonnet` (role labels; in OpenCode resolve to full `providerID/modelID` ids per the poteto-mode portability note). An `auto` or `inherit-parent` entry is the parent model, so omit `model`. If the `Agent` tool rejects a value, run that seat on `opus` or drop the seat, keep at least two runners, giving a repeated model its own brief, and say so. Spawn more for multiple design directions, and repeat one model when the work is generation-bound, not judgment-sensitive. Pick each subagent's `effort` per the Subagents section of the **poteto-mode** skill.
 4. Give each candidate its own output location (a git worktree where possible, otherwise `/tmp/arena-<slug>/candidate-<n>/`), per the **separate-before-serializing-shared-state** principle skill.
 
 ## Phase B: Fan out

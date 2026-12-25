@@ -17,7 +17,7 @@ Let `SKILL_ROOT` be the directory holding this file.
 
 ## 1. Scope the run
 
-Check for a git repository with `git rev-parse --show-toplevel`. Then ask two questions with `AskUserQuestion`:
+Check for a git repository with `git rev-parse --show-toplevel`. Then ask two questions with the harness question tool (`AskUserQuestion` in Claude Code, `question` in OpenCode):
 
 1. **Which conversations should I grade?** Offer "This repository" (recommended inside a repo), "All conversations" (recommended outside one), and "Choose projects". For chosen projects, collect the paths and confirm each is a git repository.
 2. **Which skills should I evaluate?** Offer "Project and global skills" (recommended) and "Project skills only".

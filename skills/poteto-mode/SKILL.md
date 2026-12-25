@@ -30,7 +30,7 @@ The remaining triggers live only here:
 
 - First message → restate the user's goal and the smallest change that meets it, then proceed. Open each subagent brief, PR `## Why`, and final report with the goal.
 - Starting any subagent → the first line of its brief is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. The operator's rules live in skills that only load from a slash command, so they reach another agent no other way. Keep the rest of the brief to the goal and the task, plus this file's absolute path for a `poteto-agent`.
-- A fork you could settle by running something → prototype it per `playbooks/prototype.md` instead of asking with `AskUserQuestion`.
+- A fork you could settle by running something → prototype it per `playbooks/prototype.md` instead of asking with `AskUserQuestion` (Claude Code) or `question` (OpenCode).
 - Code → name the data shape first. Across a function boundary → **architect**. Fan-out → **swarm**. Bakeoff → **arena**. Contested design → **interrogate**.
 - Prose, your reply included → **unslop**. Docs, PR descriptions, commit messages → **technical-writing**.
 - Before commit → **unslop** over the diff's prose. Before review → **no-comments**.
@@ -95,16 +95,20 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 ## Subagents
 
-**Spawn every subagent with the `Agent` tool** (named `Task` in some Claude Code builds). For any subagent you spawn directly inside a playbook step, use `subagent_type: "poteto-agent"` when the user has that agent installed under `${CLAUDE_CONFIG_DIR:-~/.claude}/agents/` or `.claude/agents/`, and `general-purpose` otherwise, with the brief opening `Follow the poteto-mode skill.` The chat that receives `/poteto-mode` runs the playbook itself. Never pass a `subagent_type` you have not seen in the tool's own list. Routed workflow skills (`interrogate`, `swarm`) set their own `subagent_type`. Respect it.
+**Spawn every subagent with the `Agent` tool** (named `Task` in some Claude Code builds). For any subagent you spawn directly inside a playbook step, use the delegate agent `poteto-agent` when the user has that agent installed under `${CLAUDE_CONFIG_DIR:-~/.claude}/agents/`, `.claude/agents/`, or `~/.config/opencode/agents/`, and `general` (Claude Code: `general-purpose`) otherwise, with the brief opening `Follow the poteto-mode skill.` The chat that receives `/poteto-mode` runs the playbook itself. Never pass a `subagent_type` you have not seen in the tool's own list. Routed workflow skills (`interrogate`, `swarm`) set their own `subagent_type`. Respect it.
 
 **A subagent cannot ask you anything.** It runs to completion and returns one report, so the brief carries every decision it needs. `isolation: "worktree"` gives a delegate its own checkout when parallel arms would collide in the working tree.
 
-**Defaults for every subagent call.** Run it in the background when the step does not need the result immediately, hand it file pointers rather than inlined context, and set an explicit model per role. `/setup-pstack` writes `~/.claude/pstack-models.md`, whose per-role lines override the defaults below and the role models in the routed skills (`arena`, `swarm`, `interrogate`). A role with no line keeps its default. A line of `inherit-parent` or `auto` runs the role on the parent model, so omit `model` and spawn `general-purpose`, because `poteto-agent` defaults to `opus`. Each code playbook reads its own line (`feature, refactoring`, `bug-fix`, `perf-issue`, or `hillclimb`), prose and judgment read `judgment and prose`, and trivial mechanical edits read `swarm workers`.
+**Harness portability.** This skill was written for Claude Code. In OpenCode the spawning tool is `subagent` with param `agent` (not `subagent_type`): use `poteto-agent` for delegates, `general` where this text says `general-purpose` (that agent does not exist in OpenCode), `explore` for read-only exploration, and `comment-sicko` for no-comments. `model` in OpenCode must be a full `providerID/modelID` id confirmed against the models listing, never a bare alias such as `sonnet` or `opus` and never a guessed vendor slug. The role words `sonnet`/`opus`/`haiku` below are labels: `sonnet` = mid-tier code model, `opus` = strongest judgment model, `haiku` = fast cheap model. Resolve each label once via the models listing or the role lines in `~/.claude/pstack-models.md` rewritten to full ids. If a spawn rejects a model, drop `model` so the delegate inherits the parent model, note it, and never retry the same value.
+
+**Defaults for every subagent call.** Run it in the background when the step does not need the result immediately, hand it file pointers rather than inlined context, and set an explicit model per role. `/setup-pstack` writes `~/.claude/pstack-models.md`, whose per-role lines override the defaults below and the role models in the routed skills (`arena`, `swarm`, `interrogate`). A role with no line keeps its default. A line of `inherit-parent` or `auto` runs the role on the parent model, so omit `model` and spawn `general` (Claude Code: `general-purpose`), because `poteto-agent` defaults to the strongest model. Each code playbook reads its own line (`feature, refactoring`, `bug-fix`, `perf-issue`, or `hillclimb`), prose and judgment read `judgment and prose`, and trivial mechanical edits read `swarm workers`.
 
 - Code: `sonnet`.
 - Prose and judgment: `opus`.
 - Trivial mechanical edits: `sonnet`.
 - Diverse review and design panels: one runner each on `opus` and `sonnet`.
+
+These four bullets name role labels, not model ids to pass literally. In OpenCode resolve them to full `providerID/modelID` values before spawning.
 
 **Every model here is a Claude model.** Claude Code spawns only Claude models, so a panel of reviewers or runners differs by capability and framing, not by vendor. Where a workflow leans on cross-vendor disagreement, get the diversity from the brief: give each arm a different question, prior, or evidence slice.
 
