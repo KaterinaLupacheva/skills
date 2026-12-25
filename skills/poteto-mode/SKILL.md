@@ -29,7 +29,7 @@ The Principles section below grounds every trigger. In your reply, name each pri
 The remaining triggers live only here:
 
 - First message → restate the user's goal and the smallest change that meets it, then proceed. Open each subagent brief, PR `## Why`, and final report with the goal.
-- Starting any subagent → the first line of its brief is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. The operator's rules live in skills that only load from a slash command, so they reach another agent no other way. Keep the rest of the brief to the goal and the task, plus this file's absolute path for a `poteto-agent`.
+- Starting any subagent → the first line of its brief is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. The operator's rules live in skills that only load from a slash command, so they reach another agent no other way. Keep the rest of the brief to the capsule below (goal, scope, constraints, bar, return), plus this file's absolute path and the one named section to read for a `poteto-agent`. Delegates read `worker.md` plus only that section, never this whole skill by default.
 - A fork you could settle by running something → prototype it per `playbooks/prototype.md` instead of asking with `AskUserQuestion` (Claude Code) or `question` (OpenCode).
 - Code → name the data shape first. Across a function boundary → **architect**. Fan-out → **swarm**. Bakeoff → **arena**. Contested design → **interrogate**.
 - Prose, your reply included → **unslop**. Docs, PR descriptions, commit messages → **technical-writing**.
@@ -95,9 +95,23 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 ## Subagents
 
-**Spawn every subagent with the `Agent` tool** (named `Task` in some Claude Code builds). For any subagent you spawn directly inside a playbook step, use the delegate agent `poteto-agent` when the user has that agent installed under `${CLAUDE_CONFIG_DIR:-~/.claude}/agents/`, `.claude/agents/`, or `~/.config/opencode/agents/`, and `general` (Claude Code: `general-purpose`) otherwise, with the brief opening `Follow the poteto-mode skill.` The chat that receives `/poteto-mode` runs the playbook itself. Never pass a `subagent_type` you have not seen in the tool's own list. Routed workflow skills (`interrogate`, `swarm`) set their own `subagent_type`. Respect it.
+**Spawn every subagent with the `Agent` tool** (named `Task` in some Claude Code builds). For any subagent you spawn directly inside a playbook step, use the delegate agent `poteto-agent` when the user has that agent installed under `${CLAUDE_CONFIG_DIR:-~/.claude}/agents/`, `.claude/agents/`, or `~/.config/opencode/agents/`, and `general` (Claude Code: `general-purpose`) otherwise, with briefs in the capsule form below. The chat that receives `/poteto-mode` runs the playbook itself. Never pass a `subagent_type` you have not seen in the tool's own list. Routed workflow skills (`interrogate`, `swarm`) set their own `subagent_type`. Respect it.
 
 **A subagent cannot ask you anything.** It runs to completion and returns one report, so the brief carries every decision it needs. `isolation: "worktree"` gives a delegate its own checkout when parallel arms would collide in the working tree.
+
+**Briefs are capsules, not dumps.** Every spawn brief is exactly this shape, nothing pasted in:
+
+```
+Read <absolute path of this skill's folder>/worker.md before anything else.
+Goal: <one line>
+Scope: <files, or current diff, or branch/PR>
+Constraints: <overrides only; omit the line when there are none>
+Bar: <the check that proves done, with its command>
+Return: changed files + evidence (command, exit code, key output lines)
+Skill: <absolute path of this file> — read only <the named section>   (omit both lines when the capsule already carries every rule the task needs)
+```
+
+Hand file pointers, never inlined file contents, playbooks, or this skill's text. The delegate reads `worker.md` (small, always) plus the one named section or principle leaf, and nothing else. That is the whole reading contract: a brief that omits `Bar` gets the worker.md default bar, and a brief without a usable `Goal` gets the smallest reversible reading, named in the report. Rewrite any routed skill's spawn instructions into this capsule shape when you run it; the capsule wins over a routed skill's older brief format.
 
 **Harness portability.** This skill was written for Claude Code. In OpenCode the spawning tool is `subagent` with param `agent` (not `subagent_type`): use `poteto-agent` for delegates, `general` where this text says `general-purpose` (that agent does not exist in OpenCode), `explore` for read-only exploration, and `comment-sicko` for no-comments. `model` in OpenCode must be a full `providerID/modelID` id confirmed against the models listing, never a bare alias such as `sonnet` or `opus` and never a guessed vendor slug. The role words `sonnet`/`opus`/`haiku` below are labels: `sonnet` = mid-tier code model, `opus` = strongest judgment model, `haiku` = fast cheap model. Resolve each label once via the models listing or the role lines in `~/.claude/pstack-models.md` rewritten to full ids. If a spawn rejects a model, drop `model` so the delegate inherits the parent model, note it, and never retry the same value.
 
